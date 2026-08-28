@@ -2,6 +2,46 @@
 
 > Mantener actualizado al final de cada sesión de trabajo.
 
+## Estado actual
+
+Sitio en producción en `atalaiasrou.netlify.app` (Netlify + GitHub App, deploy continuo
+automático en cada push a `main`), con indexación desactivada (`noindex`) hasta pasar a
+dominio propio. Home, institucional, subsitios IMTF Uruguay (ES) e IMTF Brasil (PT),
+noticias (Content Collections) y páginas propias de radios (`/radios/{slug}/`) funcionando;
+las 20 radios tienen stream HTTPS confirmado.
+
+Bloqueado por el cliente (Pastor Manoel Da Luz) para dar la v1 por cerrada: logo definitivo
+(el header sigue con placeholder de iniciales), fotos y nombres de los 2 pastores regionales
+(hoy "Nombre pendiente" + silueta), declaración de fe específica de IMTF Uruguay/Brasil (hoy
+copy de ejemplo — la historia real ya está cargada) y fotos/videos/horarios reales de
+actividades de cada subsitio (arrays vacíos hoy). Sin bloqueos técnicos de peso pendientes;
+el resto del backlog (`og:image`, auditoría de `.grid-auto`, dominio propio, formulario de
+contacto) es de prioridad media/baja y no depende del cliente.
+
+## Decisiones tomadas
+
+- **Migración de tipografía y paleta a `DESIGN-SYSTEM.md`** (2026-08-01): se reemplazó
+  Fraunces + Mulish (Google Fonts) por Montserrat + Lora autohospedadas, y se adoptó la
+  paleta accesible del documento con tokens renombrados (`--accent`/`--accent-fill`/`--cta`/
+  `--text-soft`, etc.). El azul de marca (`--secondary*`) se mantuvo como acento secundario
+  porque `DESIGN-SYSTEM.md` no lo contemplaba — no se descartó a favor del dorado.
+- **`noindex` vía meta robots en vez de `Disallow` en `robots.txt`** (2026-08-01), mientras
+  el sitio esté en `atalaiasrou.netlify.app`: un `Disallow` le impediría a Google leer la
+  propia etiqueta `noindex` si descubre la URL por otro lado, así que el bloqueo de
+  indexación se resuelve con `<meta name="robots" content="noindex, nofollow">` condicional
+  al hostname (ver `SEO.astro`). Se apaga solo cuando `site` en `astro.config.mjs` pase al
+  dominio propio.
+- **Páginas propias `/radios/{slug}/` en vez de cloaking** (2026-08-01): para indexar los
+  nombres de las 20 radios sin tocar el diseño de la home que aprobó el cliente, se evaluó
+  mostrarle a Google una versión distinta de esas páginas y se descartó por ir contra las
+  Search Essentials (riesgo de desindexación). La alternativa elegida — páginas reales,
+  iguales para humanos y buscadores — quedó como regla permanente en CLAUDE.md ("Nunca hacer
+  cloaking").
+- **El reproductor no persiste entre navegaciones** (v1): se evaluó usar View Transitions +
+  `transition:persist` para que la radio no se corte al cambiar de página, y se decidió no
+  implementarlo todavía. Queda en el backlog técnico para retomar si el corte resulta molesto
+  en el uso real.
+
 ## Hecho
 
 - **2026-07-26** — Scaffold inicial del proyecto (Astro 7, `@astrojs/sitemap`), estructura completa de carpetas
@@ -45,7 +85,6 @@
 - **Media** — Resto del backlog de `SEO.md`: `og:image` real por sección — bloqueado por el logo definitivo del cliente, no es resoluble con código.
 - **Baja / Fase 2** — Formulario de contacto/inscripción real por subsitio (patrón Web3Forms, como en Santa Isabel FM). Falta definir a qué email/WhatsApp debe llegar cada inscripción. Por ahora el "contacto" es el `mailto:`/WhatsApp real del footer (WhatsApp/email reales ya cargados el 2026-08-01).
 - **Baja** — Dominio propio (hoy el sitio usa el subdominio `atalaiasrou.netlify.app` en `astro.config.mjs`/`netlify.toml`/sitemap/JSON-LD).
-- **Baja** — Evaluar reproductor persistente entre navegaciones (View Transitions + `transition:persist`) si en el uso real resulta molesto que la radio se corte al cambiar de página — decisión explícita de v1: no implementarlo todavía.
 - **Media** — Auditar el resto de los usos de `.grid-auto` (`RadioGrid.astro`, `PastoresGrid.astro`, listados de noticias en `uruguay/`/`brasil/`) por el mismo bug de centrado que se encontró y corrigió hoy en el organigrama (ver CLAUDE.md): el truco de `auto-fit` + máximo fijo solo centra de verdad cuando **todos** los ítems entran en una sola fila; si un grid tiene más filas de las que caben y la última queda incompleta, el ítem suelto no se centra. Hoy `radios.ts` tiene 12 radios en español y 8 en portugués (`RadioGrid.astro` las agrupa por idioma) — no se verificó si alguno de esos dos grupos, a algún ancho de pantalla real, cae justo en el caso de última fila incompleta. No es urgente porque no se detectó a simple vista, pero conviene revisarlo con coordenadas reales (como se hizo hoy) antes de confiar en que están bien centrados.
 
 ## Changelog resumido

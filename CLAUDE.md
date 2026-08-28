@@ -2,6 +2,42 @@
 
 Sitio web de Atalaias Rou / IMTF Uruguay y Brasil. Portal que agrupa la transmisión en vivo de radios evangélicas/gospel, más subsitios institucionales de IMTF Uruguay (español) e IMTF Brasil (portugués). A diferencia de otros proyectos del mismo desarrollador, **este sitio NO incluye asistente de IA**.
 
+## Modo de trabajo
+
+- Claude Code propone; NH revisa y aprueba antes de aplicar. Diffs chicos y explicados por
+  sobre reescrituras grandes. Si una tarea toca muchos archivos, plantear el plan y esperar OK.
+- Español rioplatense en contenido y documentación. Nombres de archivo en minúsculas, con
+  guiones, sin acentos.
+- Las decisiones de negocio o de cliente se preguntan, no se deducen.
+- Lo que está en "No tocar sin avisar" es intencional aunque parezca un error.
+
+### Arranque de sesión
+
+1. Leer ROADMAP.md → Estado actual y Próximo.
+2. Leer las secciones Gotchas y No tocar sin avisar de este archivo.
+3. `git status` y `git log --oneline -5`.
+4. Decir en una frase dónde está el proyecto y qué se propone hacer. Esperar confirmación
+   antes de escribir código.
+
+Si el ROADMAP contradice el código, **gana el código**: avisar la discrepancia y corregir el
+ROADMAP en el cierre.
+
+### Cierre de sesión
+
+1. ROADMAP.md: actualizar Estado actual, agregar entrada fechada en Hecho
+   (`### AAAA-MM-DD — Título corto`), mover lo resuelto fuera de En curso / Próximo.
+2. Gotcha nuevo descubierto → agregarlo acá con su evidencia (síntoma → causa → cómo se
+   confirmó → patrón correcto → fecha).
+3. Cambió cómo funciona algo → actualizar la sección correspondiente del README.
+4. Lo que quedó a medias va a En curso, con qué falta exactamente.
+5. Proponer el mensaje de commit. No commitear sin OK.
+
+### Higiene de la documentación
+
+El ROADMAP es un changelog resumido, no una bitácora: el detalle de *cómo funciona* migra al
+README y en el ROADMAP queda el titular. Al pasar de ~150 líneas de changelog, condensar los
+meses viejos en un párrafo y conservar completo el último trimestre.
+
 ## Stack
 
 - **Astro 7** (SSG puro, `output` estático — sin adapter, no hay backend ni funciones serverless)
@@ -28,9 +64,9 @@ Sitio web de Atalaias Rou / IMTF Uruguay y Brasil. Portal que agrupa la transmis
 ## Convenciones y cosas que NO tocar sin avisar
 
 - Namespace de eventos/funciones globales: `atalaias:playing`, `atalaias:paused`, `window.__atalaiasPlayRadio` — no cambiar el prefijo sin actualizar todos los componentes que lo usan (`RadioPlayer.astro`, `RadioGrid.astro`)
-- `RadioPlayer.astro`: al pausar se hace `audio.src = ''` para no seguir bufferizando el stream en vivo — esto dispara un evento `error` espurio del `<audio>`, controlado con la bandera `pausaIntencional`. No borrar esa bandera sin entender por qué está (bug real detectado y corregido en la sesión inicial: sin ella, pausar mostraba "Emisora temporalmente no disponible" en vez de "Pausado")
-- `src/data/radios.ts` — `estaDisponible()`/`esHttps()` son el único gate de mixed content; no cargar una URL nueva sin verificar que empieza con `https://`. Algunos proveedores de streaming bloquean con HTTP 403 cualquier `User-Agent` de navegador (hotlink protection) — probarlo con un navegador real, no solo con `curl` sin `-A`, antes de darla por válida (se descartó SomaFM como fixture de prueba por este motivo, ver comentario en el archivo)
-- Fechas de noticias: siempre formatear con `Intl.DateTimeFormat(..., { timeZone: 'UTC' })`. Sin fijar `timeZone: 'UTC'`, una fecha `2026-07-01` del frontmatter se muestra como "30 de junio" en husos horarios negativos (bug real detectado y corregido en la sesión inicial)
+- `RadioPlayer.astro`: al pausar se hace `audio.src = ''` para no seguir bufferizando el stream en vivo — esto dispara un evento `error` espurio del `<audio>`, controlado con la bandera `pausaIntencional`. No borrar esa bandera sin entender por qué está (bug real detectado y corregido el 2026-07-26: sin ella, pausar mostraba "Emisora temporalmente no disponible" en vez de "Pausado")
+- `src/data/radios.ts` — `estaDisponible()`/`esHttps()` son el único gate de mixed content; no cargar una URL nueva sin verificar que empieza con `https://`. Algunos proveedores de streaming bloquean con HTTP 403 cualquier `User-Agent` de navegador (hotlink protection) — probarlo con un navegador real, no solo con `curl` sin `-A`, antes de darla por válida
+- Fechas de noticias: siempre formatear con `Intl.DateTimeFormat(..., { timeZone: 'UTC' })`. Sin fijar `timeZone: 'UTC'`, una fecha `2026-07-01` del frontmatter se muestra como "30 de junio" en husos horarios negativos (bug real detectado y corregido el 2026-07-26)
 - Tema por defecto = **claro/cálido** (crema + dorado + azul) — decisión de branding explícita del cliente ("cálido y cercano"), invierte el default oscuro que usan los demás proyectos de este desarrollador. No cambiar el default sin confirmar
 - `[data-theme]` / custom properties en `global.css` — no hardcodear colores nuevos fuera de esas variables. Nombres actuales (adoptados de `DESIGN-SYSTEM.md`, el documento de referencia que se armó con Claude.ai): `--bg`/`--surface`/`--surface-2`/`--border`/`--text`/`--text-soft`/`--text-faint` (neutros), `--accent`/`--accent-fill`/`--accent-dim` (dorado — `--accent-fill` es el dorado de marca, **nunca usarlo como color de texto en tema claro**, da 2.09:1 de contraste; para texto/enlaces/labels usar siempre `--accent`), `--cta`/`--cta-text` (botón principal — en oscuro el CTA pasa a dorado, es intencional), `--secondary`/`--secondary-bright`/`--secondary-dim` (el azul de marca — DESIGN-SYSTEM.md no lo contempla porque no conocía la paleta ya aprobada por el cliente; se mantiene como acento secundario junto al dorado, no reemplazarlo por accent/accent-fill)
 - Placeholders de logo, fotos de pastores regionales y fotos/videos de actividades — deben verse claramente como placeholders (siluetas, texto "pendiente"), nunca fotos de stock genéricas — pedido explícito del cliente de usar solo material fotográfico propio. Pastor mundial y pastor nacional ya tienen foto real (2026-08-01)
@@ -38,7 +74,7 @@ Sitio web de Atalaias Rou / IMTF Uruguay y Brasil. Portal que agrupa la transmis
 - `.grid-auto` (clase global de `global.css`, usada por radios/pastores/noticias): usa `auto-fit` + un máximo **fijo** (`280px`, no `1fr`) en vez de `auto-fill` + `1fr`. Es a propósito — con `auto-fill` las columnas vacías siguen ocupando espacio y `justify-content: center` no tiene nada para centrar; con `auto-fit` + `1fr` la única tarjeta de una fila incompleta se estira para ocupar todo el ancho libre. Solo la combinación `auto-fit` + máximo fijo centra de verdad una fila incompleta sin deformar la tarjeta, y no cambia el resultado visual de una fila ya completa (bug real detectado y corregido el 2026-08-01 — verificarlo con las coordenadas reales del elemento, no a simple vista, si se vuelve a tocar).
   ⚠️ **Límite real de este truco, encontrado el 2026-08-08**: solo centra cuando **todos** los ítems entran en una sola fila (ej. 1 pastor, 1 noticia). Si un grid tiene más ítems de los que caben en una fila y la última queda incompleta, `auto-fit` NO la centra — las columnas son compartidas por todas las filas (no se recalculan fila por fila), así que el/los ítem(s) sueltos de la última fila quedan pegados a la izquierda. Pasó con el organigrama de Institucional al bajar de 6 a 4 cargos (fila de 3 + fila de 1); se resolvió ahí cambiando `.quienes-somos__organigrama` a `flexbox` (`flex-wrap: wrap; justify-content: center`) en vez de grid — esa es la solución correcta para "última fila incompleta" en un grid de N filas, no `.grid-auto`. Queda pendiente auditar si `RadioGrid.astro`/`PastoresGrid.astro`/los listados de noticias caen en el mismo caso a algún ancho real (ver ROADMAP.md)
 - `astro.config.mjs` (`site: '...netlify.app'`) y `netlify.toml` — afectan build/deploy en producción; actualizar `site` en cuanto haya dominio propio. Al actualizarlo, el `<meta name="robots" content="noindex, nofollow">` que hoy se emite en todas las páginas (ver `SEO.astro`, condicional a que el hostname de `Astro.site` contenga `netlify.app`) se apaga solo — no hace falta tocar código para eso
-- **Repo**: [github.com/nestorhoracio/atalaiasrou](https://github.com/nestorhoracio/atalaiasrou) (público). **Sitio**: `atalaiasrou.netlify.app`, conectado vía la GitHub App de esta cuenta (`installation_id: 126678153`, el mismo que usan los demás proyectos). Si algún día hay que recrear el sitio de Netlify por API en vez de por la UI, crearlo con ese `installation_id` desde el principio — crear el sitio con un objeto `repo` simple (sin `installation_id`) hace que Netlify intente clonar por SSH con una deploy key propia y el build falla con "Host key verification failed" (pasó en la sesión inicial, se corrigió con un `PATCH /sites/{id}` agregando el `installation_id`)
+- **Repo**: [github.com/nestorhoracio/atalaiasrou](https://github.com/nestorhoracio/atalaiasrou) (público). **Sitio**: `atalaiasrou.netlify.app`, conectado vía la GitHub App de esta cuenta (`installation_id: 126678153`, el mismo que usan los demás proyectos). Si algún día hay que recrear el sitio de Netlify por API en vez de por la UI, crearlo con ese `installation_id` desde el principio — crear el sitio con un objeto `repo` simple (sin `installation_id`) hace que Netlify intente clonar por SSH con una deploy key propia y el build falla con "Host key verification failed" (pasó el 2026-07-26, se corrigió con un `PATCH /sites/{id}` agregando el `installation_id`)
 - Al buscar el stream crudo de una radio nueva: algunas plataformas (ej. `listen2myradio.com`) sirven una página HTML con reproductor embebido en el dominio público, no el audio directo. **No hace falta un navegador real ni su pestaña de red** (corregido 2026-08-01: esa era la hipótesis inicial con las emisoras Sion y SC, resultó innecesaria) — alcanza con traer el HTML crudo (`curl -A "<user-agent de navegador>" <url-de-la-página>`) y buscar un `<div id="urladdress" style="display:none">`: ese div trae la URL `.mp3` cruda en texto plano, y el propio JS del sitio (`audio.jquery.js`, `urlstream=$("#urladdress").html()`) la pasa sin modificar al reproductor, así que es literalmente la URL final. Antes de darla por buena, confirmar que responde audio real (`curl -sI` con esa URL debe dar `Content-Type: audio/mpeg` o, si el status inicial es `ICY 200 OK` en vez de HTTP, es protocolo Shoutcast v1 igual de válido) — un body de 1 byte con `Content-Type: text/html` no es bloqueo ni URL incorrecta, es que la fuente no está transmitiendo en ese momento; hay que confirmarla en un momento en que la radio esté al aire.
 - Datos bancarios/de donación del cliente (cuentas BROU, Prex, PayPal, etc., del informe institucional) — **nunca publicarlos en el sitio sin confirmación explícita** del cliente sobre qué quiere visible y en qué formato. El PDF/Excel originales con esos datos no viven en este repo (se sacaron a una carpeta local fuera de Git, ver ROADMAP.md)
 - **Nunca hacer cloaking** (mostrarle a Google/buscadores un HTML distinto del que ve un visitante real) para ganar SEO sin tocar el diseño que aprobó el cliente — va contra las Search Essentials de Google y el riesgo es que desindexen el sitio entero. Si en algún momento se vuelve a plantear "que lo vea el buscador pero no el usuario", la respuesta es no; la alternativa que sí funciona es la de `/radios/{slug}/`: páginas reales, iguales para humanos y bots, que no tocan la experiencia que el cliente ya aprobó (decisión tomada 2026-08-01, ver ROADMAP.md)
