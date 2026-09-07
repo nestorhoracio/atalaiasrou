@@ -45,7 +45,7 @@ atalaiasrou/
     │   ├── noticias-uruguay/*.md
     │   └── noticias-brasil/*.md
     ├── data/              # radios, pastores, horarios, contenido institucional general (UY/BR) y de "Proyecto Atalaias Rou"
-    ├── lib/seo.ts          # helpers de JSON-LD (breadcrumbs, RadioStation)
+    ├── lib/seo.ts          # helpers de JSON-LD (breadcrumbs, RadioStation, Person)
     ├── layouts/Layout.astro
     ├── components/
     │   ├── seo/, layout/, home/, radios/, institucional/, noticias/, subsite/
@@ -53,7 +53,8 @@ atalaiasrou/
         ├── index.astro, institucional.astro, 404.astro
         ├── uruguay/       # subsitio en español
         ├── brasil/        # subsitio en portugués
-        └── radios/[slug].astro  # página propia por cada radio (SEO), la reproducción sigue siendo en la home
+        ├── radios/[slug].astro                # página propia por cada radio (SEO), la reproducción sigue siendo en la home
+        └── institucional/pastores/[slug].astro # página propia por cada pastor con biografía real
 ```
 
 ---
@@ -106,7 +107,7 @@ Texto completo de la noticia en Markdown.
 
 **Una radio nueva**: editar el array `radios` en `src/data/radios.ts` — completar `streamUrl` con la URL HTTPS del stream (una radio con `streamUrl: null` se muestra como "Próximamente"). No hace falta ningún paso extra: la tarjeta en la home y su página propia en `/radios/{id}/` (con su SEO y JSON-LD `RadioStation`) se generan solas a partir de esa misma entrada.
 
-**Un pastor nuevo**: editar el array `pastores` en `src/data/pastores.ts`.
+**Un pastor nuevo**: editar el array `pastores` en `src/data/pastores.ts`. Si además tiene una biografía real (no solo la `descripcion` corta de la tarjeta), agregarle `slug` y `biografia` (lista de secciones `{ titulo, parrafos }`) — eso genera automáticamente su página propia en `/institucional/pastores/{slug}/` y el link "Leer más" en su tarjeta.
 
 **Textos institucionales de cada subsitio** (declaración de fe, historia, horarios, fotos, videos): editar `src/data/contenido-uruguay.ts` / `contenido-brasil.ts` y `horarios-uruguay.ts` / `horarios-brasil.ts`. `historia` es una lista de párrafos (`string[]`, un elemento por párrafo, no un texto único); `versiculo` (`{ referencia, texto }`) y `lema` (`string`) se muestran destacados arriba y abajo de esos párrafos. `declaracionFe`/`declaracaoDeFe` sigue siendo un texto simple.
 
