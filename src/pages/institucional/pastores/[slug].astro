@@ -1,0 +1,112 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Header from '../../../components/layout/Header.astro';
+import Footer from '../../../components/layout/Footer.astro';
+import { pastores, etiquetasNivel } from '../../../data/pastores';
+import { breadcrumbList, person } from '../../../lib/seo';
+
+export async function getStaticPaths() {
+	return pastores
+		.filter((pastor) => pastor.biografia && pastor.slug)
+		.map((pastor) => ({ params: { slug: pastor.slug }, props: { pastor } }));
+}
+
+const { pastor } = Astro.props;
+---
+
+<Layout
+	title={`${pastor.nombre} — Atalaias Rou`}
+	description={pastor.descripcion ?? `Historia y trayectoria de ${pastor.nombre}, ${etiquetasNivel[pastor.nivel]} de Atalaias Rou / IMTF.`}
+	extraJsonLd={[
+		person(Astro.site!, pastor),
+		breadcrumbList(Astro.site!, [
+			{ name: 'Inicio', path: '/' },
+			{ name: 'Institucional', path: '/institucional/' },
+			{ name: pastor.nombre, path: `/institucional/pastores/${pastor.slug}/` },
+		]),
+	]}
+>
+	<Header />
+
+	<header class="seccion contenedor" style="text-align: center;">
+		<p class="etiqueta">{etiquetasNivel[pastor.nivel]}</p>
+		<h1>{pastor.nombre}</h1>
+		{pastor.descripcion && (
+			<p style="color: var(--text-soft); max-width: 60ch; margin-inline: auto;">{pastor.descripcion}</p>
+		)}
+	</header>
+
+	<section class="seccion contenedor" style="padding-top: 0;">
+		<div class="pastor-detalle__foto">
+			{pastor.foto ? (
+				<img src={pastor.foto} alt={pastor.nombre} loading="lazy" />
+			) : (
+				<span class="pastor-detalle__silueta" aria-hidden="true">👤</span>
+			)}
+		</div>
+
+		<div class="pastor-detalle__biografia">
+			{
+				pastor.biografia?.map((seccion) => (
+					<div class="pastor-detalle__bloque">
+						<h2>{seccion.titulo}</h2>
+						{seccion.parrafos.map((parrafo) => <p>{parrafo}</p>)}
+					</div>
+				))
+			}
+		</div>
+
+		<p style="text-align: center; margin-top: 2rem;">
+			<a href="/institucional/">← Volver a Institucional</a>
+		</p>
+	</section>
+
+	<Footer />
+</Layout>
+
+<style>
+	.pastor-detalle__foto {
+		width: 140px;
+		height: 140px;
+		margin-inline: auto;
+		margin-bottom: 2.5rem;
+		border-radius: 999px;
+		background: var(--secondary-dim);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		overflow: hidden;
+	}
+
+	.pastor-detalle__foto img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: top;
+	}
+
+	.pastor-detalle__silueta {
+		font-size: 3.5rem;
+		filter: grayscale(1);
+		opacity: 0.6;
+	}
+
+	.pastor-detalle__biografia {
+		display: flex;
+		flex-direction: column;
+		gap: 2.25rem;
+		max-width: 68ch;
+		margin-inline: auto;
+		text-align: center;
+	}
+
+	.pastor-detalle__bloque p {
+		color: var(--text-soft);
+		line-height: 1.75;
+		margin: 0 0 1rem;
+	}
+
+	.pastor-detalle__bloque p:last-child {
+		margin-bottom: 0;
+	}
+</style>

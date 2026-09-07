@@ -41,6 +41,21 @@ contacto) es de prioridad media/baja y no depende del cliente.
   `transition:persist` para que la radio no se corte al cambiar de página, y se decidió no
   implementarlo todavía. Queda en el backlog técnico para retomar si el corte resulta molesto
   en el uso real.
+- **Biografías largas de pastores → página propia, no texto inline** (2026-09-07): el material
+  real que mandó el cliente sobre Manoel Nunes da Luz y sobre Hugo & Narci Palma es demasiado
+  extenso para el campo `descripcion` de una línea que usa `PastorCard`. Se eligió el mismo
+  patrón que ya usa el sitio para contenido extenso (páginas propias `/radios/{slug}/`): cada
+  pastor con biografía tiene ahora su página en `/institucional/pastores/{slug}/`, con un link
+  "Leer más" desde su tarjeta. La página institucional principal no se sobrecargó de texto.
+- **Billy Roulet vuelve al organigrama** (2026-09-07): el 2026-08-01 se lo había agregado como
+  "Responsable Internacional de Misiones" y el 2026-08-08 el cliente pidió sacarlo. El material
+  nuevo que mandó el 2026-09-07 (historia de Manoel Nunes da Luz) lo vuelve a mencionar como
+  parte de la estructura mundial de IMTF — confirmado con Néstor que el cliente cambió de
+  opinión, así que la fila se reincorporó a `organigrama` en `contenido-institucional.ts`. Ojo
+  con la ortografía: el material de 2026-08-01 lo escribía "Billy Roullet" (doble ele) y el de
+  2026-09-07 lo escribe "Billy Roulet" (una sola ele) — se adoptó esta última grafía por ser la
+  más reciente, pero si en algún momento el cliente aclara cuál es la correcta, corregir en
+  `pastores.ts` (biografía de Manoel) y `contenido-institucional.ts` (organigrama) a la vez.
 
 ## Hecho
 
@@ -64,6 +79,23 @@ contacto) es de prioridad media/baja y no depende del cliente.
 - **2026-08-01** — Streams crudos de **Radio Atalaias Sion** y **Radio Atalaias SC** resueltos: en ambos casos la URL real está en un `<div id="urladdress" style="display:none">` dentro del HTML de la página embebida (`radioatalaiassion.radiostream321.com` / `atalaiassc.radiostream321.com`), que el propio JS del sitio (`audio.jquery.js`) pasa sin modificar al reproductor — no hacía falta un navegador con DevTools, alcanzó con traer el HTML crudo (`curl` con User-Agent de navegador) y buscar ese `div`. Sion confirmada en vivo por Néstor; SC confirmada acá mismo (respuesta Shoutcast v1 real, cabecera `ICY 200 OK` + `icy-name:Radio Atalaias SC`). La nota anterior de que SC era "una plataforma de 3 canales" no se pudo confirmar — la página solo expone un único stream, puede haber sido una confusión de una sesión anterior. Las 20 radios del portal quedan con stream HTTPS confirmado.
 - **2026-08-01** — Páginas propias `/radios/{slug}/` (una por cada una de las 20 radios, `src/pages/radios/[slug].astro`): nombre, país, logo y botón "Escuchar en vivo" que lleva a `/#{id}` en la home (mismo ancla que ya usa el JSON-LD) para que el clic real de reproducción siga pasando por la tarjeta de siempre — **la grilla y el reproductor de la home no se tocaron**, tal cual lo pidió el cliente. Contenido en portugués (`lang="pt"`) para las radios con `pais: 'BR'`, en español para el resto. `radioStationList`/`radioStation` en `src/lib/seo.ts` ahora apuntan a estas URLs propias en vez de a un ancla dentro de la home. Evaluamos explícitamente mostrarle a Google una versión distinta de estas páginas (cloaking) para no chocar con el pedido del cliente sobre cómo se ven las tarjetas — se descartó por ir contra las Search Essentials de Google (riesgo de desindexación) y porque no hacía falta: las páginas son iguales para humanos y buscadores.
 - **2026-08-08** — Segundo lote de material real del Pastor Manoel Da Luz: texto real de "Nuestra historia"/"Nossa história" de IMTF Uruguay e IMTF Brasil (`historia` en `contenido-uruguay.ts`/`contenido-brasil.ts`, ahora `string[]` de párrafos en vez de un string de ejemplo), con el versículo Proverbios/Provérbios 18:10 y el lema de cierre mostrados con estilo destacado en `DeclaracionFe.astro` (blockquote itálica + frase resaltada, mismo patrón visual que `fundamentoBiblico`/`lema` de la sección Institucional). La declaración de fe de cada subsitio sigue pendiente, no llegó en esta tanda. Menú principal (`Header.astro`) renombrado de "Uruguay"/"Brasil" a "IMTF Uruguay"/"IMTF Brasil" (pt: "IMTF Uruguai"/"IMTF Brasil"), igualando el nombre ya usado en el resto del sitio. Ajustes al organigrama de `/institucional/` pedidos por el cliente: se dio de baja la fila de Pastor Evangelista Billy Roullet; se fusionaron las filas "Fundador" y "Responsable de Estudios y Producción" en una sola ("Fundador del proyecto", Manoel y Shirley); la fila "Dirección nacional" (que nombraba al proyecto, no a una persona) ahora nombra a Shirley Rivero da Luz — de 6 filas quedaron 4. La descripción de la ficha de "Pastores nacionales" en `pastores.ts` se actualizó para no quedar desalineada con el organigrama nuevo. De paso se corrigió un bug de layout: el grid del organigrama tenía columnas fijas (`repeat(3, 1fr)`) y con 4 filas la última quedaba pegada a la izquierda en vez de centrada. El primer intento fue copiar el patrón `auto-fit` + máximo fijo de `.grid-auto`, pero verificando con las coordenadas reales del elemento (no a simple vista) se confirmó que ese patrón **no** resuelve este caso: `auto-fit` colapsa columnas vacías solo cuando ninguna fila las usa, así que con 3 columnas que caben por ancho y 4 tarjetas (3+1), las columnas 2 y 3 siguen "ocupadas" por la fila 1 y la tarjeta suelta de la fila 2 queda pegada a la columna 1, no centrada — el truco de `.grid-auto` solo funciona cuando **todos** los ítems entran en una sola fila (el caso que tenía documentado, ej. 1 pastor o 1 noticia). La solución real fue pasar `.quienes-somos__organigrama` a `flexbox` (`flex-wrap: wrap; justify-content: center`), que sí centra cada fila de forma independiente. Ver nota nueva en CLAUDE.md y el pendiente técnico de auditar el resto de los usos de `.grid-auto` más abajo.
+- **2026-09-07** — Tercer lote de material real del Pastor Manoel Da Luz: biografía completa
+  de Manoel Nunes da Luz (incluyendo el vínculo institucional con IMTF — Torre Fuerte, sede
+  mundial en Richmond VA) y de los Pastores Hugo & Narci Palma (trayectoria misionera en
+  Centroamérica, Brasil y Uruguay — Montevideo, Salto, San José de Mayo, Paso de los Toros),
+  adaptadas a partir de `historia-Manoel-Nunes-Da-Luz.md` y `historia-Pastores-Hugo-Narci-
+  Palma.md` (archivos ya eliminados del repo, contenido incorporado). Nuevo patrón `slug` +
+  `biografia` (secciones con título y párrafos) en `Pastor` (`src/data/pastores.ts`), página
+  dinámica `src/pages/institucional/pastores/[slug].astro` (mismo patrón que `/radios/{slug}/`:
+  breadcrumbs + JSON-LD, acá `Person` en vez de `RadioStation`, helper nuevo `person()` en
+  `src/lib/seo.ts`) y link "Leer más" condicional en `PastorCard.astro`. De paso, organigrama
+  institucional: se reincorporó la fila de Billy Roulet a pedido del cliente (ver Decisiones
+  tomadas, incluye nota de ortografía "Roulet" vs "Roullet"). Verificado con build de producción
+  (31 páginas, sin errores) y capturas de pantalla en tema claro.
+- **2026-09-07** — Primer pastor regional real cargado: Jorge de Abreu y Elisa Rodríguez,
+  Primera Región (Región Litoránea), con sede en Salto. Foto movida de la raíz del repo a
+  `public/images/pastores/jorge-de-abreu-elisa-rodriguez.webp`. Queda 1 pastor regional más
+  pendiente (`regional-2`, ver Próximo/Pendiente).
 
 ## En curso
 
@@ -74,7 +106,7 @@ contacto) es de prioridad media/baja y no depende del cliente.
 **Pendiente del lado del cliente (Pastor Manoel Da Luz) — bloqueante para dar la v1 por cerrada:**
 
 - **Alta** — Logo definitivo. El material recibido el 2026-08-01 (`temporal/01-logos-institucionales/`, ahora en `public/images/logos/` sin usar) son flyers promocionales con mapa del mundo/contacto superpuestos o bocetos con el texto mal renderizado ("atalains"), no un logo limpio — el archivo que el cliente pidió mejorar manteniendo los colores fuertes ("Logo-Proyecto-Atalaias-Rou.jpg") no llegó en esta tanda. El header sigue con el placeholder de iniciales.
-- **Alta** — Fotos reales de los **2 pastores regionales** (y sus nombres) — hoy con placeholders de silueta y "Nombre pendiente". Pedido explícito: material fotográfico propio, no imágenes genéricas. (Resuelto 2026-08-01: los pastores nacionales no se dividen por país, son los del proyecto en general — Manoel Nunes da Luz y Shirley Rivero da Luz — así que ya no hay una tarjeta pendiente de "nacional de Brasil".)
+- **Alta** — Foto y nombre real del **2do pastor regional** (`regional-2`) — hoy con placeholder de silueta y "Nombre pendiente". El primero (Jorge de Abreu y Elisa Rodríguez, Primera Región/Litoránea, sede Salto) ya se cargó el 2026-09-07. Pedido explícito del cliente: material fotográfico propio, no imágenes genéricas. (Resuelto 2026-08-01: los pastores nacionales no se dividen por país, son los del proyecto en general — Manoel Nunes da Luz y Shirley Rivero da Luz — así que ya no hay una tarjeta pendiente de "nacional de Brasil".)
 - **Media** — Texto real de declaración de fe **específica de IMTF Uruguay y de IMTF Brasil** — hoy con copy de ejemplo marcado como tal en `contenido-uruguay.ts`/`contenido-brasil.ts` (la historia de ambos países ya llegó el 2026-08-08, ver Hecho). (Distinto del contenido general de "Proyecto Atalaias Rou" que ya se cargó en `/institucional/` el 2026-08-01 — ver `contenido-institucional.ts`.)
 - **Media** — Fotos y videos reales de actividades de cada subsitio (`fotos`/`videoIdsYoutube` en los mismos archivos de datos).
 - **Media** — Horarios reales de actividades y eventos (`horarios-uruguay.ts`/`horarios-brasil.ts`).

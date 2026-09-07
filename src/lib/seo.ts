@@ -1,5 +1,6 @@
 import type { Radio } from '../data/radios';
 import { estaDisponible } from '../data/radios';
+import type { Pastor } from '../data/pastores';
 
 interface BreadcrumbItem {
 	name: string;
@@ -50,5 +51,20 @@ export function radioStation(site: URL, radio: Radio) {
 	return {
 		'@context': 'https://schema.org',
 		...radioStationEntity(site, radio),
+	};
+}
+
+export function pastorPagePath(pastor: Pastor): string {
+	return `/institucional/pastores/${pastor.slug}/`;
+}
+
+export function person(site: URL, pastor: Pastor) {
+	return {
+		'@context': 'https://schema.org',
+		'@type': 'Person',
+		name: pastor.nombre,
+		url: new URL(pastorPagePath(pastor), site).href,
+		...(pastor.foto ? { image: new URL(pastor.foto, site).href } : {}),
+		...(pastor.descripcion ? { description: pastor.descripcion } : {}),
 	};
 }
