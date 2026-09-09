@@ -60,9 +60,9 @@ export interface RolOrganigrama {
 
 export const organigrama: RolOrganigrama[] = [
 	{ rol: 'Fundador del proyecto', nombre: 'Manoel Nunes da Luz y esposa Shirley Rivero da Luz' },
-	{ rol: 'Coordinador general', nombre: 'Leonardo y su esposa Isabella' },
+	{ rol: 'Coordinador general', nombre: 'Leonardo Rodríguez y su esposa Isabella' },
 	{ rol: 'Dirección nacional', nombre: 'Shirley Rivero da Luz' },
-	{ rol: 'Responsable Internacional de Misiones', nombre: 'Pastor y Evangelista Billy Roulet' },
+	{ rol: 'Representante Mundial de Misiones', nombre: 'Pastor y Evangelista Billy Roulet' },
 	{ rol: 'Equipo', nombre: 'Operadores de radio, productores, diseñadores, colaboradores, intercesores y voluntarios' },
 ];
 

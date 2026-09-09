@@ -56,6 +56,19 @@ contacto) es de prioridad media/baja y no depende del cliente.
   2026-09-07 lo escribe "Billy Roulet" (una sola ele) — se adoptó esta última grafía por ser la
   más reciente, pero si en algún momento el cliente aclara cuál es la correcta, corregir en
   `pastores.ts` (biografía de Manoel) y `contenido-institucional.ts` (organigrama) a la vez.
+- **Nuevo nivel `'liderazgo'` en la grilla de pastores** (2026-09-08): al sumar a Billy Roulet
+  (Representante Mundial de Misiones) y a Leonardo Rodríguez y su esposa Isabella (Coordinador
+  general) como tarjetas en `/institucional/` con el mismo formato que el resto de los pastores,
+  ninguno de los dos encajaba en los 3 niveles existentes (`mundial`/`nacional`/`regional`, que
+  representan la jerarquía geográfica de IMTF) sin mostrar una etiqueta incorrecta — a Billy le
+  hubiera quedado "Pastor nacional" pese a ser un rol internacional, y a Leonardo lo mismo pese a
+  no ser pastor de un territorio. Se preguntó a Néstor y se optó por agregar un 4to nivel
+  `liderazgo` (`NivelPastor` en `pastores.ts`, sección propia en `PastoresGrid.astro`) ubicado
+  entre "Pastores nacionales" y "Pastores regionales", con etiqueta genérica "Liderazgo" en la
+  tarjeta y el rol específico de cada uno en su `descripcion`. De paso, el rol de Billy en el
+  organigrama de `contenido-institucional.ts` pasó de "Responsable Internacional de Misiones" a
+  "Representante Mundial de Misiones", para que coincida con el material más reciente (su propia
+  biografía) y con el título de su tarjeta/página nueva.
 
 ## Hecho
 
@@ -96,6 +109,19 @@ contacto) es de prioridad media/baja y no depende del cliente.
   Primera Región (Región Litoránea), con sede en Salto. Foto movida de la raíz del repo a
   `public/images/pastores/jorge-de-abreu-elisa-rodriguez.webp`. Queda 1 pastor regional más
   pendiente (`regional-2`, ver Próximo/Pendiente).
+- **2026-09-08** — Cuarto lote de material real del Pastor Manoel Da Luz: biografía de los
+  fundadores (Manoel Nunes da Luz y Shirley Rivero da Luz) actualizada con el material nuevo
+  (`historia-manoel-actualizado.md`, ya eliminado, contenido incorporado), con más énfasis en el
+  vínculo con IMTF – Torre Fuerte. Se sumaron dos tarjetas nuevas en `/institucional/`, en un
+  nivel nuevo `liderazgo` entre "Pastores nacionales" y "Pastores regionales" (ver Decisiones
+  tomadas): **Billy Roulet**, Representante Mundial de Misiones, con biografía completa y página
+  propia en `/institucional/pastores/billy-roulet/` (mismo patrón que Hugo/Narci y Manoel/Shirley);
+  y **Leonardo Rodríguez y su esposa Isabella**, Coordinador general, con foto pero sin biografía
+  todavía (mismo patrón que tuvo Jorge/Elisa antes de tener nombre real — solo tarjeta, sin página
+  propia). Fotos reales de ambos movidas de la raíz del repo a `public/images/pastores/`.
+  Verificado con `astro check`, build de producción (32 páginas) y captura de pantalla en tema
+  claro: orden de tarjetas (mundial → nacional → liderazgo → regional), link "Leer más" en la
+  tarjeta de Billy y su página de biografía completa, sin errores de consola.
 
 ## En curso
 
@@ -132,3 +158,5 @@ contacto) es de prioridad media/baja y no depende del cliente.
 - Ronda de ajustes visuales sobre revisión del cliente: centrado sitewide, fix de foto de pastores nacionales, radios agrupadas por idioma, crédito de desarrollador en el footer, "Áreas de trabajo"/"Organigrama" en tarjetas (organigrama ampliado a 6 cargos), fix de bug de CSS Grid en `.grid-auto`, título del header corregido
 - Backlog técnico de SEO.md (`BreadcrumbList`, `RadioStation`, `noindex` temporal mientras el sitio esté en Netlify), streams crudos de Sion/SC resueltos (las 20 radios quedan con stream HTTPS confirmado), páginas propias `/radios/{slug}/` para SEO individual sin tocar la grilla/reproductor de la home
 - Segundo lote de material real del Pastor Manoel Da Luz: historia real de IMTF Uruguay/Brasil (versículo + párrafos + lema destacados en `DeclaracionFe.astro`), menú principal renombrado a "IMTF Uruguay"/"IMTF Brasil", ajustes de organigrama institucional (baja de Billy Roullet, fusión "Fundador del proyecto", "Dirección nacional" ahora nombra a Shirley), fix de grid del organigrama
+- Biografías reales de pastores con página propia (`/institucional/pastores/{slug}/`, patrón `slug`+`biografia`): Hugo y Narci Palma, Manoel y Shirley; primer pastor regional real (Jorge de Abreu y Elisa Rodríguez); Billy Roulet vuelve al organigrama
+- Cuarto lote de material real del Pastor Manoel Da Luz: biografía de los fundadores actualizada, nuevo nivel `liderazgo` en la grilla de pastores con tarjetas y página propia de Billy Roulet (Representante Mundial de Misiones) y tarjeta de Leonardo Rodríguez y su esposa Isabella (Coordinador general)

@@ -15,7 +15,7 @@ Sitio web de **Atalaias Rou / IMTF Uruguay y Brasil**, un ministerio evangélico
 - Un **portal de radios** con la transmisión en vivo de 20 emisoras evangélicas/gospel.
 - La subweb de **IMTF Uruguay** (en español): declaración de fe, historia, fotos, videos, horarios de actividades y noticias propias.
 - La subweb de **IMTF Brasil** (en portugués): mismo esquema de contenido, en su propio idioma.
-- Una sección **institucional** con los pastores mundiales, nacionales y regionales del ministerio.
+- Una sección **institucional** con los pastores mundiales, nacionales, el liderazgo (representante mundial de misiones y coordinación general) y los pastores regionales del ministerio.
 
 Este proyecto **no incluye asistente de IA**, a diferencia de otros sitios del mismo desarrollador.
 

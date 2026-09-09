@@ -2,10 +2,11 @@
 import { pastores, type NivelPastor } from '../../data/pastores';
 import PastorCard from './PastorCard.astro';
 
-const niveles: NivelPastor[] = ['mundial', 'nacional', 'regional'];
+const niveles: NivelPastor[] = ['mundial', 'nacional', 'liderazgo', 'regional'];
 const tituloNivel: Record<NivelPastor, string> = {
 	mundial: 'Pastores mundiales',
 	nacional: 'Pastores nacionales',
+	liderazgo: 'Liderazgo',
 	regional: 'Pastores regionales',
 };
 ---

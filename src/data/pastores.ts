@@ -1,4 +1,4 @@
-export type NivelPastor = 'mundial' | 'nacional' | 'regional';
+export type NivelPastor = 'mundial' | 'nacional' | 'liderazgo' | 'regional';
 
 export interface SeccionBiografia {
 	titulo: string;
@@ -103,42 +103,90 @@ export const pastores: Pastor[] = [
 		slug: 'manoel-nunes-da-luz',
 		biografia: [
 			{
-				titulo: 'Fundador del Proyecto Atalaias Rou',
+				titulo: 'Fundadores del Proyecto Atalaias Rou',
 				parrafos: [
-					'El Pastor Manoel Nunes da Luz, conocido ministerialmente como Pastor Mndaluz, es un ministro cristiano y comunicador comprometido con la predicación del Evangelio y con el uso de los medios de comunicación para llevar el mensaje de Jesucristo a las naciones.',
-					'Desde Uruguay, impulsa el Proyecto Atalaias Rou: una iniciativa evangelística y de comunicación cristiana que busca anunciar la Palabra de Dios, fortalecer la fe y conectar personas y comunidades mediante las nuevas tecnologías.',
+					'El Pastor Manoel Nunes da Luz, conocido ministerialmente como Pastor Mndaluz, junto a su esposa Shirley Rivero da Luz, son los fundadores del Proyecto Atalaias Rou, una iniciativa cristiana nacida en Uruguay con una visión evangelística, misionera y comunicacional orientada a anunciar el Evangelio de Jesucristo a través de las nuevas tecnologías.',
+					'Su trayectoria está marcada por el compromiso con la predicación de la Palabra de Dios, la oración, la evangelización y el uso de los medios de comunicación como herramientas para alcanzar personas, familias y comunidades más allá de las fronteras.',
 				],
 			},
 			{
-				titulo: 'Una radio con propósito',
+				titulo: 'Una visión nacida para alcanzar naciones',
 				parrafos: [
-					'El Proyecto Atalaias Rou nació con una visión misionera: llevar el Evangelio más allá de las fronteras geográficas usando la radio por Internet como herramienta para alcanzar hogares, familias y personas de distintos países. De ahí nacieron las Radios Atalaias, con programación cristiana en español y portugués, y el espacio "La Voz del Atalaia", destinado a mensajes, predicaciones, reflexiones y alabanzas.',
-					'"La radio que cruza fronteras y conecta corazones, siempre en sintonía con Dios" resume la visión del Pastor Mndaluz: para él, la radio no es solamente un medio de comunicación, sino una herramienta evangelística que busca alcanzar tanto a quienes ya conocen al Señor como a quienes necesitan escuchar una palabra de esperanza, fe y salvación.',
+					'El Proyecto Atalaias Rou surge con una visión clara: usar la comunicación digital como herramienta al servicio de la Gran Comisión. A partir de ahí fueron naciendo las Radios Atalaias, con contenidos cristianos en español y portugués, y espacios de predicación, mensajes, reflexiones, alabanzas y enseñanza de la Palabra — entre ellos "La Voz del Atalaia", pensado como canal de comunicación y proclamación del mensaje cristiano.',
+					'Para sus fundadores, la radio y las plataformas digitales no son solo medios tecnológicos, sino instrumentos evangelísticos capaces de atravesar fronteras, conectar corazones y llevar una palabra de fe, esperanza y salvación — resumido en la frase "La radio que cruza fronteras y conecta corazones, siempre en sintonía con Dios."',
 				],
 			},
 			{
-				titulo: 'Ministerio y visión',
+				titulo: 'Ministerio, comunicación y misión',
 				parrafos: [
-					'Paralelamente a su labor comunicacional, el Pastor Manoel Nunes da Luz está vinculado al trabajo ministerial y misionero de la Iglesia Misionera Torre Fuerte (IMTF), desarrollando actividades de evangelización, predicación, oración y apoyo a la expansión de la obra cristiana.',
-					'Su visión ministerial está marcada por el llamado a anunciar, edificar y enviar, entendiendo que la Iglesia debe utilizar cada recurso disponible para cumplir la Gran Comisión — "desde Uruguay para el mundo", llevando el mensaje a través de plataformas digitales que permiten que las transmisiones se escuchen en distintos países.',
+					'La labor de los Pastores Manoel Nunes da Luz y Shirley Rivero da Luz integra tres dimensiones: Fe, para anunciar a Jesucristo y proclamar la Palabra de Dios; Comunicación, para usar la radio, Internet y las plataformas digitales y ampliar el alcance del mensaje; y Misión, para llevar el Evangelio más allá de las fronteras geográficas, dentro de una visión cristiana internacional. Esa integración expresa una convicción de sus fundadores: cada recurso disponible puede convertirse en una herramienta para cumplir el llamado de la Gran Comisión.',
 				],
 			},
 			{
 				titulo: 'Vínculo con IMTF – Torre Fuerte',
 				parrafos: [
-					'La Sede Mundial de IMTF está establecida en Richmond, Virginia, Estados Unidos, y es un punto de referencia para la coordinación y expansión de la visión ministerial y misionera hacia diferentes naciones. La dirección mundial está representada por los Pastores Hugo y Narci Palma.',
-					'Como Representante Internacional de Misiones se destaca el Pastor y Evangelista Billy Roulet, responsable de la promoción, coordinación y acompañamiento de la visión misionera internacional de IMTF.',
-					'Desde Uruguay, el Pastor Manoel Nunes da Luz participa de esta visión internacional, uniendo su labor ministerial con el desarrollo del Proyecto Atalaias Rou y sus herramientas de comunicación evangelística: ministerio, comunicación y misión reunidos en un mismo propósito.',
+					'Dentro de esta visión ministerial y misionera, los Pastores Manoel Nunes da Luz y Shirley Rivero da Luz están vinculados al trabajo de la Iglesia Misionera Torre Fuerte (IMTF), participando en actividades de evangelización, predicación, oración y expansión de la obra cristiana. La Sede Mundial de IMTF, establecida en Richmond, Virginia (Estados Unidos), es un punto de referencia para la coordinación y expansión de la visión ministerial y misionera internacional.',
+					'La dirección mundial está representada por los Pastores Hugo y Narci Palma, mientras que en el área de misiones internacionales se destaca el Pastor y Evangelista Billy Roulet, Representante Mundial de Misiones, vinculado a la promoción y coordinación de la visión misionera de IMTF en distintas naciones. Desde Uruguay, Manoel y Shirley integran esta visión internacional con el desarrollo del Proyecto Atalaias Rou, tendiendo un puente entre ministerio, comunicación y misión.',
 				],
 			},
 			{
-				titulo: 'Un legado de servicio',
+				titulo: 'Un proyecto con identidad y propósito',
 				parrafos: [
-					'La historia ministerial y comunicacional del Pastor Manoel Nunes da Luz puede entenderse como la unión de tres propósitos: Fe, para anunciar a Jesucristo; Comunicación, para utilizar la radio y las plataformas digitales; y Misión, para llevar el mensaje de Dios desde Uruguay hacia las naciones.',
-					'"Torre fuerte es el nombre de Jehová; a Él correrá el justo, y será levantado" (Proverbios 18:10). Su trabajo continúa desarrollándose con la visión de que cada transmisión, cada palabra y cada proyecto puedan convertirse en una oportunidad para llevar esperanza, fortalecer vidas y anunciar el Evangelio de Jesucristo.',
+					'El Proyecto Atalaias Rou busca permanecer fiel a un propósito esencial: anunciar a Cristo, edificar la fe de quienes escuchan y alcanzar a quienes todavía necesitan conocer el mensaje del Evangelio. Desde Uruguay, sus fundadores proyectan una visión que trasciende las fronteras nacionales, usando la tecnología como herramienta contemporánea al servicio de un mensaje eterno.',
+				],
+			},
+			{
+				titulo: 'Un legado en construcción',
+				parrafos: [
+					'La historia de los Pastores Manoel Nunes da Luz y Shirley Rivero da Luz junto al Proyecto Atalaias Rou sigue escribiéndose en cada transmisión, cada mensaje, cada oración y cada iniciativa evangelística. Su legado no se define solo por una emisora o una plataforma digital, sino por la visión de poner la comunicación al servicio de la misión y la tecnología al servicio del Evangelio.',
+					'"Torre fuerte es el nombre de Jehová; a Él correrá el justo, y será levantado" (Proverbios 18:10).',
 				],
 			},
 		],
+	},
+	{
+		id: 'liderazgo-1',
+		nombre: 'Billy Roulet',
+		nivel: 'liderazgo',
+		foto: '/images/pastores/billy-roulet.webp',
+		descripcion: 'Representante Mundial de Misiones, IMTF Internacional (Richmond, Virginia, EE.UU.).',
+		slug: 'billy-roulet',
+		biografia: [
+			{
+				titulo: 'Representante Mundial de Misiones de IMTF Internacional',
+				parrafos: [
+					'El Pastor y Evangelista Billy Roulet desarrolla un ministerio de carácter evangelístico y misionero, vinculado a la Iglesia Misionera Torre Fuerte (IMTF) Internacional, donde se desempeña como Representante Mundial de Misiones. Su ministerio se caracteriza por una marcada vocación misionera, evangelística y pastoral, participando en campañas, cruzadas, reuniones especiales, cultos de predicación y oración, y distintas actividades destinadas a la expansión del Evangelio y al fortalecimiento de la obra cristiana.',
+					'Desde Richmond, Virginia (Estados Unidos), desarrolla una labor de alcance internacional, colaborando con la obra de IMTF en diferentes regiones de América.',
+				],
+			},
+			{
+				titulo: 'Una trayectoria sin fronteras',
+				parrafos: [
+					'Su labor ministerial trascendió las fronteras de los Estados Unidos hacia distintas naciones de Centroamérica y Sudamérica, dentro de una visión misionera orientada a establecer vínculos, fortalecer congregaciones, acompañar pastores y predicadores, y anunciar el Evangelio. Ese servicio se desarrolló especialmente a través de campañas evangelísticas, cruzadas misioneras, predicación de la Palabra, reuniones de oración, conferencias y encuentros ministeriales, visitas a iglesias y congregaciones, y la cooperación con pastores y líderes locales.',
+				],
+			},
+			{
+				titulo: 'Presencia en Centroamérica, Sudamérica y Estados Unidos',
+				parrafos: [
+					'Dentro de la visión internacional de IMTF, el ministerio del Pastor Billy Roulet mantuvo presencia y vínculos en distintos países de Centroamérica —entre ellos Guatemala, El Salvador, Honduras, Nicaragua y Costa Rica— como parte de una visión de expansión misionera y de establecimiento de vínculos entre iglesias, pastores y ministros.',
+					'En Sudamérica, su presencia en Brasil refleja el carácter internacional de su llamado misionero, y en Uruguay participó de actividades de IMTF en Montevideo, San José de Mayo, Salto y Paso de los Toros, con reuniones de predicación, oración, evangelización y fortalecimiento de la obra. Argentina también forma parte del ámbito sudamericano contemplado dentro de esta expansión.',
+				],
+			},
+			{
+				titulo: 'Una visión misionera sin fronteras',
+				parrafos: [
+					'Como Representante Mundial de Misiones de IMTF Internacional, el servicio del Pastor Billy Roulet se resume en evangelizar, orar, predicar, fortalecer, conectar y enviar: un esfuerzo por construir puentes entre iglesias, ministros y comunidades de distintas naciones, promoviendo la unidad de la obra cristiana y el cumplimiento de la misión evangelizadora.',
+					'Su ministerio internacional, con presencia documentada en Estados Unidos, Brasil y Uruguay, se proyecta también hacia distintas naciones de Centroamérica, bajo el lema "Llevando el Evangelio más allá de las fronteras."',
+				],
+			},
+		],
+	},
+	{
+		id: 'liderazgo-2',
+		nombre: 'Leonardo Rodríguez y su esposa Isabella',
+		nivel: 'liderazgo',
+		foto: '/images/pastores/leonardo-isabella.webp',
+		descripcion: 'Coordinador general del Proyecto Atalaias Rou.',
 	},
 	{
 		id: 'regional-1',
@@ -153,5 +201,6 @@ export const pastores: Pastor[] = [
 export const etiquetasNivel: Record<NivelPastor, string> = {
 	mundial: 'Pastor mundial',
 	nacional: 'Pastor nacional',
+	liderazgo: 'Liderazgo',
 	regional: 'Pastor regional',
 };
