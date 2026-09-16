@@ -1,4 +1,4 @@
-export type NivelPastor = 'mundial' | 'nacional' | 'liderazgo' | 'regional';
+export type NivelPastor = 'mundial' | 'nacional' | 'liderazgo' | 'regional' | 'local';
 
 export interface SeccionBiografia {
 	titulo: string;
@@ -24,12 +24,6 @@ export interface Pastor {
 }
 
 /**
- * TODO (ver ROADMAP.md): falta 1 pastor regional más (regional-1, Jorge de
- * Abreu y Elisa Rodríguez de la Región Litoránea, llegó el 2026-09-07). El
- * cliente pidió explícitamente usar material fotográfico propio, no imágenes
- * genéricas — no colocar fotos de stock, dejar el placeholder de silueta
- * hasta tener la foto real.
- *
  * Manoel Nunes da Luz y Shirley Rivero da Luz son los pastores nacionales
  * del proyecto en general (no de un país en particular) — confirmado por
  * Néstor el 2026-08-01. El Excel del cliente los había etiquetado "Pastor
@@ -195,7 +189,13 @@ export const pastores: Pastor[] = [
 		foto: '/images/pastores/jorge-de-abreu-elisa-rodriguez.webp',
 		descripcion: 'Primera Región (Región Litoránea), con sede en Salto.',
 	},
-	{ id: 'regional-2', nombre: 'Nombre pendiente', nivel: 'regional' },
+	{
+		id: 'local-1',
+		nombre: 'Getulio Medeiros y Idoina',
+		nivel: 'local',
+		foto: '/images/pastores/getulio-medeiros-idoina.webp',
+		descripcion: 'Pastores locales, con sede en Salto (Uruguay).',
+	},
 ];
 
 export const etiquetasNivel: Record<NivelPastor, string> = {
@@ -203,4 +203,5 @@ export const etiquetasNivel: Record<NivelPastor, string> = {
 	nacional: 'Pastor nacional',
 	liderazgo: 'Liderazgo',
 	regional: 'Pastor regional',
+	local: 'Pastor local',
 };

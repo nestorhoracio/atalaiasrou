@@ -11,10 +11,11 @@ noticias (Content Collections) y páginas propias de radios (`/radios/{slug}/`) 
 las 20 radios tienen stream HTTPS confirmado.
 
 Bloqueado por el cliente (Pastor Manoel Da Luz) para dar la v1 por cerrada: logo definitivo
-(el header sigue con placeholder de iniciales), fotos y nombres de los 2 pastores regionales
-(hoy "Nombre pendiente" + silueta), declaración de fe específica de IMTF Uruguay/Brasil (hoy
-copy de ejemplo — la historia real ya está cargada) y fotos/videos/horarios reales de
-actividades de cada subsitio (arrays vacíos hoy). Sin bloqueos técnicos de peso pendientes;
+(el header sigue con placeholder de iniciales), declaración de fe específica de IMTF
+Uruguay/Brasil (hoy copy de ejemplo — la historia real ya está cargada) y fotos/videos/horarios
+reales de actividades de cada subsitio (arrays vacíos hoy). Todos los pastores (mundial,
+nacional, liderazgo, regional y locales de Salto) ya tienen nombre y foto real. Sin bloqueos
+técnicos de peso pendientes;
 el resto del backlog (`og:image`, auditoría de `.grid-auto`, dominio propio, formulario de
 contacto) es de prioridad media/baja y no depende del cliente.
 
@@ -69,6 +70,15 @@ contacto) es de prioridad media/baja y no depende del cliente.
   organigrama de `contenido-institucional.ts` pasó de "Responsable Internacional de Misiones" a
   "Representante Mundial de Misiones", para que coincida con el material más reciente (su propia
   biografía) y con el título de su tarjeta/página nueva.
+- **Nuevo nivel `'local'` en la grilla de pastores** (2026-09-15): el 2do pastor regional
+  pendiente resultó ser, según el material que mandó Néstor, un caso distinto: Getulio Medeiros
+  y Idoina son pastores **locales** de Salto (no regionales — la Primera Región/Litoránea, con
+  sede también en Salto, ya la cubren Jorge de Abreu y Elisa Rodríguez). Se preguntó a Néstor
+  cómo modelarlo y se optó por el mismo patrón que ya se usó para `liderazgo`: un nivel nuevo
+  (`NivelPastor`, sección propia "Pastores locales" en `PastoresGrid.astro`, entre "Pastores
+  regionales" y el final de la lista) en vez de forzarlos dentro del nivel `regional` con una
+  etiqueta especial por tarjeta. `regional-2` (el placeholder "Nombre pendiente") se reemplazó
+  por `local-1`.
 
 ## Hecho
 
@@ -122,6 +132,18 @@ contacto) es de prioridad media/baja y no depende del cliente.
   Verificado con `astro check`, build de producción (32 páginas) y captura de pantalla en tema
   claro: orden de tarjetas (mundial → nacional → liderazgo → regional), link "Leer más" en la
   tarjeta de Billy y su página de biografía completa, sin errores de consola.
+- **2026-09-15** — Quinto lote de material real del Pastor Manoel Da Luz: nombre y foto real del
+  2do pastor regional pendiente, que resultó ser un caso distinto — Getulio Medeiros y Idoina son
+  pastores **locales** de Salto, Uruguay (no regionales). Se agregó el nivel `local` a
+  `NivelPastor` (ver Decisiones tomadas) con su propia sección "Pastores locales" en
+  `PastoresGrid.astro`, y `regional-2` se reemplazó por `local-1` en `pastores.ts`. Foto movida de
+  la raíz del repo a `public/images/pastores/getulio-medeiros-idoina.webp`. De paso se actualizó
+  la copy que mencionaba "pastores mundiales, nacionales y regionales" (meta description de
+  `/institucional/`, teaser de la home) para incluir "locales". Verificado con `astro check` y
+  build de producción (32 páginas, sin errores) — no se pudo verificar visualmente en navegador
+  en esta sesión por no contar con Playwright/herramienta de captura disponible; se confirmó el
+  contenido renderizado con `curl` sobre el preview server. Con esto ya no queda ningún pastor con
+  placeholder de silueta pendiente.
 
 ## En curso
 
@@ -132,7 +154,6 @@ contacto) es de prioridad media/baja y no depende del cliente.
 **Pendiente del lado del cliente (Pastor Manoel Da Luz) — bloqueante para dar la v1 por cerrada:**
 
 - **Alta** — Logo definitivo. El material recibido el 2026-08-01 (`temporal/01-logos-institucionales/`, ahora en `public/images/logos/` sin usar) son flyers promocionales con mapa del mundo/contacto superpuestos o bocetos con el texto mal renderizado ("atalains"), no un logo limpio — el archivo que el cliente pidió mejorar manteniendo los colores fuertes ("Logo-Proyecto-Atalaias-Rou.jpg") no llegó en esta tanda. El header sigue con el placeholder de iniciales.
-- **Alta** — Foto y nombre real del **2do pastor regional** (`regional-2`) — hoy con placeholder de silueta y "Nombre pendiente". El primero (Jorge de Abreu y Elisa Rodríguez, Primera Región/Litoránea, sede Salto) ya se cargó el 2026-09-07. Pedido explícito del cliente: material fotográfico propio, no imágenes genéricas. (Resuelto 2026-08-01: los pastores nacionales no se dividen por país, son los del proyecto en general — Manoel Nunes da Luz y Shirley Rivero da Luz — así que ya no hay una tarjeta pendiente de "nacional de Brasil".)
 - **Media** — Texto real de declaración de fe **específica de IMTF Uruguay y de IMTF Brasil** — hoy con copy de ejemplo marcado como tal en `contenido-uruguay.ts`/`contenido-brasil.ts` (la historia de ambos países ya llegó el 2026-08-08, ver Hecho). (Distinto del contenido general de "Proyecto Atalaias Rou" que ya se cargó en `/institucional/` el 2026-08-01 — ver `contenido-institucional.ts`.)
 - **Media** — Fotos y videos reales de actividades de cada subsitio (`fotos`/`videoIdsYoutube` en los mismos archivos de datos).
 - **Media** — Horarios reales de actividades y eventos (`horarios-uruguay.ts`/`horarios-brasil.ts`).
