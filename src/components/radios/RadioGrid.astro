@@ -54,8 +54,109 @@ const otras = radios.filter((r) => r.pais !== 'UY' && r.pais !== 'BR');
 		});
 	}
 
-	window.addEventListener('atalaias:playing', (e) => marcarActiva((e as CustomEvent<{ id: string }>).detail.id));
-	window.addEventListener('atalaias:paused', () => marcarActiva(null));
+	// --- Contador de reproducciones -------------------------------------------
+	// Lee y suma contra las Edge Functions de netlify/edge-functions/ (Netlify
+	// Blobs). Si la API no responde (ej. `npm run dev`, que no corre Edge
+	// Functions) los contadores quedan ocultos y la tarjeta se ve como siempre.
+	const URL_CONTEOS = '/api/reproducciones';
+	const URL_SUMAR = '/api/reproducciones/sumar';
+	const INTERVALO_MS = 30_000;
+	// Una radio cuenta como mucho una vez cada 30 min por navegador: pausar y
+	// volver a darle play no suma otra reproducción.
+	const VENTANA_MS = 30 * 60 * 1000;
+	const CLAVE_STORAGE = 'atalaias:reproducciones';
+
+	const mostrados = new Map<string, number>();
+	let apiDisponible = true;
+	let sumasEnMemoria: Record<string, number> = {};
+	let radioPorContar: string | null = null;
+
+	function pintarConteo(id: string, total: number) {
+		// Nunca hacia atrás: la lectura cacheada (hasta 30 s en la CDN) puede
+		// traer un valor menor al que acaba de devolver nuestra propia suma.
+		if (!(total > (mostrados.get(id) ?? 0))) return;
+		const el = grilla?.querySelector<HTMLElement>(`[data-reproducciones="${CSS.escape(id)}"]`);
+		if (!el) return;
+		mostrados.set(id, total);
+		const { locale, singular, plural } = el.dataset;
+		el.textContent = `${new Intl.NumberFormat(locale).format(total)} ${total === 1 ? singular : plural}`;
+		el.hidden = false;
+	}
+
+	async function actualizarConteos() {
+		if (!apiDisponible || document.visibilityState !== 'visible') return;
+		try {
+			const respuesta = await fetch(URL_CONTEOS);
+			if (respuesta.status === 404) {
+				apiDisponible = false; // entorno sin Edge Functions: no seguir consultando
+				return;
+			}
+			if (!respuesta.ok) return;
+			const conteos: Record<string, number> = await respuesta.json();
+			for (const [id, total] of Object.entries(conteos)) pintarConteo(id, total);
+		} catch {
+			// Sin red o API caída: se reintenta en el próximo intervalo.
+		}
+	}
+
+	// Devuelve true (y deja registrada la suma) si esta radio no se contó en los
+	// últimos 30 min. localStorage para que valga entre pestañas y recargas; si
+	// no está disponible (modo privado, bloqueado), la ventana vale en esta pestaña.
+	function reservarSuma(id: string): boolean {
+		let ultimas = sumasEnMemoria;
+		try {
+			ultimas = JSON.parse(localStorage.getItem(CLAVE_STORAGE) ?? '{}') ?? {};
+		} catch {
+			// Se usa el respaldo en memoria.
+		}
+		const ahora = Date.now();
+		if (ahora - (ultimas[id] ?? 0) < VENTANA_MS) return false;
+		sumasEnMemoria = { ...ultimas, [id]: ahora };
+		try {
+			localStorage.setItem(CLAVE_STORAGE, JSON.stringify(sumasEnMemoria));
+		} catch {
+			// Ídem.
+		}
+		return true;
+	}
+
+	async function registrarReproduccion(id: string) {
+		try {
+			const respuesta = await fetch(URL_SUMAR, {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({ id }),
+			});
+			if (!respuesta.ok) return;
+			const { total } = await respuesta.json();
+			if (typeof total === 'number') pintarConteo(id, total);
+		} catch {
+			// Una suma perdida no afecta la reproducción.
+		}
+	}
+
+	// atalaias:playing se dispara al hacer clic, antes de que suene nada. La
+	// reproducción se cuenta recién cuando el <audio> de RadioPlayer.astro
+	// arranca de verdad (evento nativo "playing").
+	document.getElementById('atalaias-audio')?.addEventListener('playing', () => {
+		const id = radioPorContar;
+		radioPorContar = null; // los "playing" tras un corte de buffer no vuelven a contar
+		if (id && reservarSuma(id)) registrarReproduccion(id);
+	});
+
+	window.addEventListener('atalaias:playing', (e) => {
+		const { id } = (e as CustomEvent<{ id: string }>).detail;
+		radioPorContar = id;
+		marcarActiva(id);
+	});
+	window.addEventListener('atalaias:paused', () => {
+		radioPorContar = null;
+		marcarActiva(null);
+	});
+
+	actualizarConteos();
+	setInterval(actualizarConteos, INTERVALO_MS);
+	document.addEventListener('visibilitychange', actualizarConteos);
 
 	declare global {
 		interface Window {

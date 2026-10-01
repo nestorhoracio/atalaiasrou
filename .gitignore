@@ -25,3 +25,5 @@ pnpm-debug.log*
 
 # Local Netlify folder
 .netlify
+# lockfile que genera Deno al empaquetar las Edge Functions en una build local
+deno.lock

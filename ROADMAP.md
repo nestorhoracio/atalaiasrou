@@ -8,7 +8,9 @@ Sitio en producción en `atalaiasrou.netlify.app` (Netlify + GitHub App, deploy 
 automático en cada push a `main`), con indexación desactivada (`noindex`) hasta pasar a
 dominio propio. Home, institucional, subsitios IMTF Uruguay (ES) e IMTF Brasil (PT),
 noticias (Content Collections) y páginas propias de radios (`/radios/{slug}/`) funcionando;
-las 20 radios tienen stream HTTPS confirmado.
+las 20 radios tienen stream HTTPS confirmado. Desde el 2026-10-01, cada tarjeta de radio de la
+home muestra un contador de reproducciones que se actualiza solo (2 Edge Functions + Netlify
+Blobs, la primera pieza de servidor del sitio; las páginas siguen siendo estáticas).
 
 Bloqueado por el cliente (Pastor Manoel Da Luz) para dar la v1 por cerrada: logo definitivo
 (el header sigue con placeholder de iniciales), declaración de fe específica de IMTF
@@ -79,6 +81,19 @@ contacto) es de prioridad media/baja y no depende del cliente.
   regionales" y el final de la lista) en vez de forzarlos dentro del nivel `regional` con una
   etiqueta especial por tarjeta. `regional-2` (el placeholder "Nombre pendiente") se reemplazó
   por `local-1`.
+- **Contador de reproducciones con Edge Functions + Netlify Blobs** (2026-10-01): pedido de
+  Néstor ("contador de reproducciones en tiempo real en cada tarjeta"). Alternativas evaluadas y
+  descartadas: (1) mostrar los oyentes reales que informa cada proveedor de streaming — no se
+  puede, porque Zeno.fm (16 de las 20 radios) no lo expone públicamente: su API de estaciones
+  pide credenciales (401) y su endpoint público solo trae el tema que suena; (2) Netlify Functions
+  comunes — funcionan igual, pero comparten la cuota de 125.000 invocaciones/mes de la cuenta con
+  los chats de otros clientes, mientras que Edge Functions tienen un cupo propio de 1.000.000;
+  (3) un servicio externo de contadores gratuito — dependencia de un tercero sin garantías (el
+  caso CountAPI, que cerró). Definiciones tomadas: "reproducción" = una sesión de escucha (se
+  cuenta cuando el audio arranca de verdad, como mucho una vez cada 30 min por radio y por
+  navegador); el contador queda oculto mientras la radio tiene 0, para no mostrar "0
+  reproducciones" en las 20 tarjetas al lanzarlo; es un número indicativo, no auditable. Detalle
+  técnico en README ("Contador de reproducciones") y gotcha de atomicidad de Blobs en CLAUDE.md.
 
 ## Hecho
 
@@ -144,6 +159,20 @@ contacto) es de prioridad media/baja y no depende del cliente.
   en esta sesión por no contar con Playwright/herramienta de captura disponible; se confirmó el
   contenido renderizado con `curl` sobre el preview server. Con esto ya no queda ningún pastor con
   placeholder de silueta pendiente.
+- **2026-10-01** — Contador de reproducciones en tiempo real en cada tarjeta de radio de la home
+  ("▶ 1 reproducción" / "1 reprodução" en las radios de Brasil). Dos Edge Functions
+  (`netlify/edge-functions/reproducciones-leer.ts` y `reproducciones-sumar.ts`) sobre Netlify
+  Blobs (`src/lib/reproducciones.ts`), y la lógica de cliente en `RadioGrid.astro`.
+  `RadioPlayer.astro` no se tocó: el contador escucha su `<audio>` desde afuera. Verificado con
+  deploys borrador en Netlify (no en producción): validaciones de origen e id, caché de CDN
+  (`Cache-Status: stored`), rate limit (429 real), y en navegador real (Chrome headless) que el
+  play suma y se ve al instante en su tarjeta, que pausar y volver a darle play no suma de nuevo,
+  que otro visitante ve la suma sin recargar (a los 57 s, dentro del máximo esperado de ~60 s),
+  que la altura de las tarjetas no cambia (180 px en todas), ambos temas, móvil sin scroll
+  horizontal y sin errores de consola. En las pruebas apareció un gotcha real de Netlify Blobs:
+  la escritura condicional no es atómica bajo concurrencia (ver CLAUDE.md). Se mitigó repartiendo
+  los conteos en 8 blobs: 4 sumas simultáneas pasaron de perder 2 a no perder ninguna. Los datos
+  de prueba se borraron antes del deploy, así que producción arranca en cero.
 
 ## En curso
 
@@ -181,3 +210,4 @@ contacto) es de prioridad media/baja y no depende del cliente.
 - Segundo lote de material real del Pastor Manoel Da Luz: historia real de IMTF Uruguay/Brasil (versículo + párrafos + lema destacados en `DeclaracionFe.astro`), menú principal renombrado a "IMTF Uruguay"/"IMTF Brasil", ajustes de organigrama institucional (baja de Billy Roullet, fusión "Fundador del proyecto", "Dirección nacional" ahora nombra a Shirley), fix de grid del organigrama
 - Biografías reales de pastores con página propia (`/institucional/pastores/{slug}/`, patrón `slug`+`biografia`): Hugo y Narci Palma, Manoel y Shirley; primer pastor regional real (Jorge de Abreu y Elisa Rodríguez); Billy Roulet vuelve al organigrama
 - Cuarto lote de material real del Pastor Manoel Da Luz: biografía de los fundadores actualizada, nuevo nivel `liderazgo` en la grilla de pastores con tarjetas y página propia de Billy Roulet (Representante Mundial de Misiones) y tarjeta de Leonardo Rodríguez y su esposa Isabella (Coordinador general)
+- Contador de reproducciones en tiempo real en las tarjetas de radio (Edge Functions + Netlify Blobs, primera pieza de servidor del sitio)

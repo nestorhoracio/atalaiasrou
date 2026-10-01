@@ -9,6 +9,8 @@ interface Props {
 const { radio } = Astro.props;
 const disponible = estaDisponible(radio);
 const etiqueta = radio.streamUrl === null ? 'Próximamente' : disponible ? '' : 'No disponible';
+const enPortugues = radio.pais === 'BR';
+const idReproducciones = `${radio.id}-reproducciones`;
 ---
 
 <button
@@ -19,6 +21,7 @@ const etiqueta = radio.streamUrl === null ? 'Próximamente' : disponible ? '' : 
 	disabled={!disponible}
 	aria-disabled={!disponible}
 	aria-label={`Escuchar ${radio.nombre}`}
+	aria-describedby={disponible ? idReproducciones : undefined}
 >
 	<span class="radio-card__logo" aria-hidden="true">
 		{radio.logo ? <img src={radio.logo} alt="" loading="lazy" /> : <span class="radio-card__logo-inicial">{radio.nombre.charAt(0)}</span>}
@@ -26,9 +29,23 @@ const etiqueta = radio.streamUrl === null ? 'Próximamente' : disponible ? '' : 
 	<span class="radio-card__nombre">{radio.nombre}</span>
 	{etiqueta && <span class="radio-card__etiqueta">{etiqueta}</span>}
 	{disponible && (
-		<span class="radio-card__icono" aria-hidden="true">
-			<span class="radio-card__icono-play">▶</span>
-			<span class="radio-card__icono-pausa">❚❚</span>
+		<span class="radio-card__pie">
+			<span class="radio-card__icono" aria-hidden="true">
+				<span class="radio-card__icono-play">▶</span>
+				<span class="radio-card__icono-pausa">❚❚</span>
+			</span>
+			{/* Contador de reproducciones: lo completa el script de RadioGrid.astro.
+			    Queda oculto hasta que la radio tenga al menos una. */}
+			<span
+				id={idReproducciones}
+				class="radio-card__reproducciones"
+				data-reproducciones={radio.id}
+				data-locale={enPortugues ? 'pt-BR' : 'es-UY'}
+				data-singular={enPortugues ? 'reprodução' : 'reproducción'}
+				data-plural={enPortugues ? 'reproduções' : 'reproducciones'}
+				lang={enPortugues ? 'pt-BR' : undefined}
+				hidden
+			/>
 		</span>
 	)}
 </button>
@@ -93,9 +110,20 @@ const etiqueta = radio.streamUrl === null ? 'Próximamente' : disponible ? '' : 
 		letter-spacing: 0.04em;
 	}
 
+	.radio-card__pie {
+		display: inline-flex;
+		align-items: baseline;
+		gap: 0.5rem;
+	}
+
 	.radio-card__icono {
 		font-size: 0.8rem;
 		color: var(--accent);
+	}
+
+	.radio-card__reproducciones {
+		font-size: 0.75rem;
+		color: var(--text-soft);
 	}
 
 	.radio-card__icono-pausa {
