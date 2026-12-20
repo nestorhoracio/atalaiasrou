@@ -16,7 +16,7 @@ const { pastor } = Astro.props;
 
 <Layout
 	title={`${pastor.nombre} — Atalaias Rou`}
-	description={pastor.descripcion ?? `Historia y trayectoria de ${pastor.nombre}, ${etiquetasNivel[pastor.nivel]} de Atalaias Rou / IMTF.`}
+	description={pastor.descripcion ?? `Historia y trayectoria de ${pastor.nombre}, ${etiquetasNivel[pastor.nivel]} de Atalaias Rou.`}
 	extraJsonLd={[
 		person(Astro.site!, pastor),
 		breadcrumbList(Astro.site!, [

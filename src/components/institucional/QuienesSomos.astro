@@ -6,8 +6,6 @@ import {
 	vision,
 	valores,
 	areasTrabajo,
-	proyectosVinculados,
-	organigrama,
 	fundamentoBiblico,
 	lema,
 } from '../../data/contenido-institucional';
@@ -50,25 +48,6 @@ import {
 					<div class="tarjeta quienes-somos__area">
 						<p class="quienes-somos__area-titulo">{area.titulo}</p>
 						<p>{area.descripcion}</p>
-					</div>
-				))
-			}
-		</div>
-	</div>
-
-	<div class="quienes-somos__bloque">
-		<h2>Proyectos vinculados</h2>
-		<p>{proyectosVinculados}</p>
-	</div>
-
-	<div class="quienes-somos__bloque">
-		<h2>Organigrama</h2>
-		<div class="quienes-somos__organigrama">
-			{
-				organigrama.map((item) => (
-					<div class="tarjeta quienes-somos__org-item">
-						<p class="quienes-somos__org-rol">{item.rol}</p>
-						<p class="quienes-somos__org-nombre">{item.nombre}</p>
 					</div>
 				))
 			}
@@ -162,35 +141,6 @@ import {
 	}
 
 	.quienes-somos__area p:last-child {
-		margin: 0;
-		color: var(--text-soft);
-	}
-
-	.quienes-somos__organigrama {
-		/* flex-wrap, no grid: con 4 cargos (3 en la fila 1, 1 en la fila 2) un
-		   grid de columnas fijas deja la última fila pegada a la columna 1
-		   (las columnas son compartidas por todas las filas, no se recalculan
-		   fila por fila) — verificado con las coordenadas reales del elemento.
-		   flexbox sí centra cada fila de forma independiente. */
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
-		gap: 1.25rem;
-	}
-
-	.quienes-somos__org-item {
-		flex: 0 1 280px;
-		min-width: 220px;
-		padding: 1.25rem;
-	}
-
-	.quienes-somos__org-rol {
-		font-weight: 800;
-		color: var(--secondary);
-		margin: 0 0 0.4rem;
-	}
-
-	.quienes-somos__org-nombre {
 		margin: 0;
 		color: var(--text-soft);
 	}

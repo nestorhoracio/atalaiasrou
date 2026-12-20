@@ -4,3 +4,25 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Páginas quitadas el 2026-12-20 (contenido IMTF). 302 (temporal) porque podrían volver.
+
+[[redirects]]
+  from = "/uruguay/*"
+  to = "/"
+  status = 302
+
+[[redirects]]
+  from = "/brasil/*"
+  to = "/"
+  status = 302
+
+[[redirects]]
+  from = "/institucional/pastores/hugo-y-narci-palma/*"
+  to = "/institucional/"
+  status = 302
+
+[[redirects]]
+  from = "/institucional/pastores/billy-roulet/*"
+  to = "/institucional/"
+  status = 302

@@ -12,8 +12,9 @@ const textos = {
 		whatsapp: 'Escribinos por WhatsApp',
 		email: 'Escribinos por correo',
 		institucional: 'Institucional',
-		proyectos: 'Proyectos',
-		derechos: `© ${anio} Atalaias Rou / IMTF Uruguay y Brasil. Todos los derechos reservados.`,
+		radios: 'Radios',
+		secciones: 'Secciones',
+		derechos: `© ${anio} Atalaias Rou. Todos los derechos reservados.`,
 		desarrollado: 'Desarrollado por',
 	},
 	pt: {
@@ -21,8 +22,9 @@ const textos = {
 		whatsapp: 'Fale conosco pelo WhatsApp',
 		email: 'Fale conosco por e-mail',
 		institucional: 'Institucional',
-		proyectos: 'Projetos',
-		derechos: `© ${anio} Atalaias Rou / IMTF Uruguai e Brasil. Todos os direitos reservados.`,
+		radios: 'Rádios',
+		secciones: 'Seções',
+		derechos: `© ${anio} Atalaias Rou. Todos os direitos reservados.`,
 		desarrollado: 'Desenvolvido por',
 	},
 } as const;
@@ -38,7 +40,7 @@ const EMAIL = 'mndaluz@hotmail.com';
 	<div class="contenedor footer__interior">
 		<div class="footer__col">
 			<p class="footer__marca">Atalaias Rou</p>
-			<p class="footer__descripcion">IMTF Uruguay · IMTF Brasil</p>
+			<p class="footer__descripcion">Uruguay · Brasil</p>
 		</div>
 
 		<div class="footer__col">
@@ -50,9 +52,8 @@ const EMAIL = 'mndaluz@hotmail.com';
 		</div>
 
 		<div class="footer__col">
-			<p class="footer__titulo">{t.proyectos}</p>
-			<a class="footer__enlace" href="/uruguay/">IMTF Uruguay</a>
-			<a class="footer__enlace" href="/brasil/">IMTF Brasil</a>
+			<p class="footer__titulo">{t.secciones}</p>
+			<a class="footer__enlace" href="/#radios">{t.radios}</a>
 			<a class="footer__enlace" href="/institucional/">{t.institucional}</a>
 		</div>
 	</div>

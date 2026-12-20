@@ -6,20 +6,13 @@
 
 Sitio en producción en `atalaiasrou.netlify.app` (Netlify + GitHub App, deploy continuo
 automático en cada push a `main`), con indexación desactivada (`noindex`) hasta pasar a
-dominio propio. Home, institucional, subsitios IMTF Uruguay (ES) e IMTF Brasil (PT),
-noticias (Content Collections) y páginas propias de radios (`/radios/{slug}/`) funcionando;
+dominio propio. Home, institucional y páginas propias de radios (`/radios/{slug}/`) funcionando;
 las 20 radios tienen stream HTTPS confirmado. Desde el 2026-10-01, cada tarjeta de radio de la
 home muestra un contador de reproducciones que se actualiza solo (2 Edge Functions + Netlify
 Blobs, la primera pieza de servidor del sitio; las páginas siguen siendo estáticas).
 
-Bloqueado por el cliente (Pastor Manoel Da Luz) para dar la v1 por cerrada: logo definitivo
-(el header sigue con placeholder de iniciales), declaración de fe específica de IMTF
-Uruguay/Brasil (hoy copy de ejemplo — la historia real ya está cargada) y fotos/videos/horarios
-reales de actividades de cada subsitio (arrays vacíos hoy). Todos los pastores (mundial,
-nacional, liderazgo, regional y locales de Salto) ya tienen nombre y foto real. Sin bloqueos
-técnicos de peso pendientes;
-el resto del backlog (`og:image`, auditoría de `.grid-auto`, dominio propio, formulario de
-contacto) es de prioridad media/baja y no depende del cliente.
+El 2026-12-20 se quitó el contenido de IMTF (quedó el proyecto de radios). Bloqueado por el
+cliente para dar la v1 por cerrada: logo definitivo (el header sigue con placeholder de iniciales).
 
 ## Decisiones tomadas
 
@@ -173,27 +166,36 @@ contacto) es de prioridad media/baja y no depende del cliente.
   la escritura condicional no es atómica bajo concurrencia (ver CLAUDE.md). Se mitigó repartiendo
   los conteos en 8 blobs: 4 sumas simultáneas pasaron de perder 2 a no perder ninguna. Los datos
   de prueba se borraron antes del deploy, así que producción arranca en cero.
+- **2026-12-20** — Se quitó el contenido de IMTF: subsitios Uruguay y Brasil con sus noticias,
+  bloque "Nuestros proyectos" de la home, enlaces de menú y pie, "Proyectos vinculados" y
+  organigrama, todos los pastores salvo Manoel y Shirley (también son parte de IMTF, confirmado por
+  NH), y la sección IMTF y la cita final de la biografía de Manoel. Los flyers de
+  `public/images/logos/` quedan: el correo y el WhatsApp son de Atalaias Rou.
+  Redirecciones 302 en `netlify.toml`. Respaldo en `../atalaias-rou-respaldo-imtf/` (fuera de Git).
 
 ## En curso
 
-- (nada registrado actualmente — completar en la próxima sesión de trabajo)
+- **Contador de reproducciones — esperando la opinión del Pastor Manoel** (2026-10-01). Ya está en
+  producción y funcionando. Falta que el cliente confirme tres definiciones que se tomaron sin él:
+  (1) el contador se oculta mientras la radio tiene 0; (2) una reproducción cuenta como mucho una
+  vez cada 30 min por radio y navegador; (3) el número es público desde el primer día. Si prefiere
+  no mostrarlo hasta que haya volumen, o no mostrarlo en absoluto, alcanza con no completar el
+  `<span>` en `RadioCard.astro`. Opcional: los demás visitantes ven las sumas en un máximo de ~60 s,
+  y se puede acelerar (ver README). Quedaron 3 deploys borrador de prueba en Netlify que usan el
+  mismo store de Blobs que producción; borrarlos si se quiere dejar todo prolijo.
 
 ## Próximo / Pendiente
 
 **Pendiente del lado del cliente (Pastor Manoel Da Luz) — bloqueante para dar la v1 por cerrada:**
 
 - **Alta** — Logo definitivo. El material recibido el 2026-08-01 (`temporal/01-logos-institucionales/`, ahora en `public/images/logos/` sin usar) son flyers promocionales con mapa del mundo/contacto superpuestos o bocetos con el texto mal renderizado ("atalains"), no un logo limpio — el archivo que el cliente pidió mejorar manteniendo los colores fuertes ("Logo-Proyecto-Atalaias-Rou.jpg") no llegó en esta tanda. El header sigue con el placeholder de iniciales.
-- **Media** — Texto real de declaración de fe **específica de IMTF Uruguay y de IMTF Brasil** — hoy con copy de ejemplo marcado como tal en `contenido-uruguay.ts`/`contenido-brasil.ts` (la historia de ambos países ya llegó el 2026-08-08, ver Hecho). (Distinto del contenido general de "Proyecto Atalaias Rou" que ya se cargó en `/institucional/` el 2026-08-01 — ver `contenido-institucional.ts`.)
-- **Media** — Fotos y videos reales de actividades de cada subsitio (`fotos`/`videoIdsYoutube` en los mismos archivos de datos).
-- **Media** — Horarios reales de actividades y eventos (`horarios-uruguay.ts`/`horarios-brasil.ts`).
 - **Baja** — Definir si se publica algo de "cómo colaborar" (oración, difusión, voluntariado — todo eso sin problema) y si se llega a publicar algún dato de donación, en qué formato quiere el cliente que aparezca (el informe institucional trae cuentas bancarias reales que hoy NO están en el sitio ni en el repo, ver CLAUDE.md).
 
 **Pendiente técnico, no bloqueante:**
 
 - **Media** — Resto del backlog de `SEO.md`: `og:image` real por sección — bloqueado por el logo definitivo del cliente, no es resoluble con código.
-- **Baja / Fase 2** — Formulario de contacto/inscripción real por subsitio (patrón Web3Forms, como en Santa Isabel FM). Falta definir a qué email/WhatsApp debe llegar cada inscripción. Por ahora el "contacto" es el `mailto:`/WhatsApp real del footer (WhatsApp/email reales ya cargados el 2026-08-01).
 - **Baja** — Dominio propio (hoy el sitio usa el subdominio `atalaiasrou.netlify.app` en `astro.config.mjs`/`netlify.toml`/sitemap/JSON-LD).
-- **Media** — Auditar el resto de los usos de `.grid-auto` (`RadioGrid.astro`, `PastoresGrid.astro`, listados de noticias en `uruguay/`/`brasil/`) por el mismo bug de centrado que se encontró y corrigió hoy en el organigrama (ver CLAUDE.md): el truco de `auto-fit` + máximo fijo solo centra de verdad cuando **todos** los ítems entran en una sola fila; si un grid tiene más filas de las que caben y la última queda incompleta, el ítem suelto no se centra. Hoy `radios.ts` tiene 12 radios en español y 8 en portugués (`RadioGrid.astro` las agrupa por idioma) — no se verificó si alguno de esos dos grupos, a algún ancho de pantalla real, cae justo en el caso de última fila incompleta. No es urgente porque no se detectó a simple vista, pero conviene revisarlo con coordenadas reales (como se hizo hoy) antes de confiar en que están bien centrados.
+- **Media** — Auditar el resto de los usos de `.grid-auto` (`RadioGrid.astro`, `PastoresGrid.astro`) por el mismo bug de centrado que se encontró y corrigió hoy en el organigrama (ver CLAUDE.md): el truco de `auto-fit` + máximo fijo solo centra de verdad cuando **todos** los ítems entran en una sola fila; si un grid tiene más filas de las que caben y la última queda incompleta, el ítem suelto no se centra. Hoy `radios.ts` tiene 12 radios en español y 8 en portugués (`RadioGrid.astro` las agrupa por idioma) — no se verificó si alguno de esos dos grupos, a algún ancho de pantalla real, cae justo en el caso de última fila incompleta. No es urgente porque no se detectó a simple vista, pero conviene revisarlo con coordenadas reales (como se hizo hoy) antes de confiar en que están bien centrados.
 
 ## Changelog resumido
 

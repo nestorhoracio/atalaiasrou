@@ -1,14 +1,10 @@
 /**
  * Contenido institucional general de "Proyecto Atalaias Rou" (el ministerio
- * completo, no específico de IMTF Uruguay ni IMTF Brasil). Adaptado para web
+ * completo). Adaptado para web
  * a partir del informe institucional que envió el Pastor Manoel Da Luz
  * (2026-08-01) — reescrito en párrafos cortos, no es una copia literal del
  * PDF. Deliberadamente NO incluye los datos bancarios/de donación del
  * informe original: ver ROADMAP.md antes de publicar cualquier dato de pago.
- *
- * La declaración de fe / historia específica de IMTF Uruguay y de IMTF
- * Brasil vive aparte, en contenido-uruguay.ts / contenido-brasil.ts. La
- * historia ya llegó (2026-08-08); la declaración de fe sigue pendiente.
  */
 
 export const presentacion =
@@ -48,22 +44,6 @@ export const areasTrabajo: AreaTrabajo[] = [
 		titulo: 'Producción multimedia',
 		descripcion: 'Diseño gráfico, videos, transmisiones en vivo y contenidos para redes sociales.',
 	},
-];
-
-export const proyectosVinculados =
-	'Como parte de su expansión internacional, el ministerio impulsa el Proyecto IMTF Uruguay y el Proyecto IMTF Brasil: campañas evangelísticas, apertura de nuevas congregaciones, formación de líderes, cooperación entre iglesias y expansión de la comunicación cristiana en Sudamérica.';
-
-export interface RolOrganigrama {
-	rol: string;
-	nombre: string;
-}
-
-export const organigrama: RolOrganigrama[] = [
-	{ rol: 'Fundador del proyecto', nombre: 'Manoel Nunes da Luz y esposa Shirley Rivero da Luz' },
-	{ rol: 'Coordinador general', nombre: 'Leonardo Rodríguez y su esposa Isabella' },
-	{ rol: 'Dirección nacional', nombre: 'Shirley Rivero da Luz' },
-	{ rol: 'Representante Mundial de Misiones', nombre: 'Pastor y Evangelista Billy Roulet' },
-	{ rol: 'Equipo', nombre: 'Operadores de radio, productores, diseñadores, colaboradores, intercesores y voluntarios' },
 ];
 
 export interface CitaBiblica {

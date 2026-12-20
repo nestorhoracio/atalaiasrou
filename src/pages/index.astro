@@ -5,17 +5,16 @@ import Footer from '../components/layout/Footer.astro';
 import Hero from '../components/home/Hero.astro';
 import RadioGrid from '../components/radios/RadioGrid.astro';
 import RadioPlayer from '../components/radios/RadioPlayer.astro';
-import TeaserInstitucional from '../components/home/TeaserInstitucional.astro';
 import { radios } from '../data/radios';
 import { radioStationList } from '../lib/seo';
 ---
 
 <Layout
-	title="Atalaias Rou — Radios evangélicas de IMTF Uruguay y Brasil"
-	description="Escuchá en vivo las emisoras de radio evangélicas de IMTF Uruguay y Brasil, y conocé los proyectos de predicación y acción social del ministerio."
+	title="Atalaias Rou — Radios evangélicas en vivo, en un solo lugar"
+	description="Escuchá en vivo las radios evangélicas de Atalaias Rou: programación cristiana en español y portugués, todos los días, desde Uruguay y Brasil."
 	organizacion={{
-		nombre: 'Atalaias Rou / IMTF Uruguay y Brasil',
-		descripcion: 'Ministerio evangélico que agrupa la transmisión de radios cristianas y proyectos de predicación y acción social en Uruguay y Brasil.',
+		nombre: 'Atalaias Rou',
+		descripcion: 'Ministerio de comunicación cristiana que agrupa la transmisión en vivo de radios evangélicas.',
 	}}
 	extraJsonLd={[radioStationList(Astro.site!, radios)]}
 >
@@ -35,8 +34,6 @@ import { radioStationList } from '../lib/seo';
 			<RadioGrid />
 		</div>
 	</section>
-
-	<TeaserInstitucional />
 
 	<RadioPlayer />
 	<Footer />

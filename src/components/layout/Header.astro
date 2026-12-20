@@ -12,15 +12,11 @@ const textos = {
 		inicio: 'Inicio',
 		radios: 'Radios',
 		institucional: 'Institucional',
-		uruguay: 'IMTF Uruguay',
-		brasil: 'IMTF Brasil',
 	},
 	pt: {
 		inicio: 'Início',
 		radios: 'Rádios',
 		institucional: 'Institucional',
-		uruguay: 'IMTF Uruguai',
-		brasil: 'IMTF Brasil',
 	},
 } as const;
 
@@ -41,8 +37,6 @@ const activo = (prefijo: string) => (ruta === prefijo || (prefijo !== '/' && rut
 			<a class:list={['nav__enlace', activo('/')]} href="/">{t.inicio}</a>
 			<a class:list={['nav__enlace']} href="/#radios">{t.radios}</a>
 			<a class:list={['nav__enlace', activo('/institucional')]} href="/institucional/">{t.institucional}</a>
-			<a class:list={['nav__enlace', activo('/uruguay')]} href="/uruguay/">{t.uruguay}</a>
-			<a class:list={['nav__enlace', activo('/brasil')]} href="/brasil/">{t.brasil}</a>
 		</nav>
 
 		<ThemeToggle />

@@ -45,7 +45,7 @@ const jsonLd = organizacion
 			url: canonical.toString(),
 			...(organizacion.areaServida ? { areaServed: organizacion.areaServida } : {}),
 			...(organizacion.padre
-				? { parentOrganization: { '@type': 'ReligiousOrganization', name: 'Atalaias Rou / IMTF' } }
+				? { parentOrganization: { '@type': 'ReligiousOrganization', name: 'Atalaias Rou' } }
 				: {}),
 		}
 	: null;
