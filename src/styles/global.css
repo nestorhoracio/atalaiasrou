@@ -11,6 +11,13 @@
 */
 :root,
 [data-theme='light'] {
+	/* Marca NH Digital Space (botón de crédito del pie), igual en ambos temas */
+	--nh-fondo: #0f0f0f;
+	--nh-texto: #cccccc;
+	--nh-teal: #1f7268;
+	--nh-teal-claro: #9cddcf;
+	--nh-ambar: #f2921d;
+
 	--bg: #fbf8f3;
 	--surface: #ffffff;
 	--surface-2: #f2ead9;

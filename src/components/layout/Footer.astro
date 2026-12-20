@@ -60,10 +60,13 @@ const EMAIL = 'mndaluz@hotmail.com';
 
 	<div class="contenedor footer__legal">
 		<p>{t.derechos}</p>
-		<p class="footer__credito">
-			{t.desarrollado}
-			<a href="https://nestorhoracio.com" target="_blank" rel="noopener noreferrer">NH Digital Space</a>
-		</p>
+		<a class="footer__nh" href="https://nestorhoracio.com" target="_blank" rel="noopener noreferrer">
+			<img src="/images/nh-digital-space.png" alt="" width="40" height="40" loading="lazy" />
+			<span>
+				<span class="footer__nh-texto">{t.desarrollado}</span>
+				<span class="footer__nh-marca">NH Digital Space</span>
+			</span>
+		</a>
 	</div>
 </footer>
 
@@ -125,16 +128,56 @@ const EMAIL = 'mndaluz@hotmail.com';
 		margin: 0;
 	}
 
-	.footer__legal p + p {
-		margin-top: 0.35rem;
+	/* Botón de crédito con los colores de la marca NH Digital Space */
+	.footer__nh {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.7rem;
+		margin-top: 1.25rem;
+		padding: 0.5rem 1.25rem 0.5rem 0.55rem;
+		border: 1px solid var(--nh-teal);
+		border-radius: 999px;
+		background: var(--nh-fondo);
+		color: var(--nh-texto);
+		line-height: 1.25;
+		text-decoration: none;
+		transition:
+			border-color 0.3s,
+			box-shadow 0.3s,
+			transform 0.3s;
 	}
 
-	.footer__credito a {
-		color: var(--text-faint);
-		text-decoration: underline;
+	.footer__nh:hover,
+	.footer__nh:focus-visible {
+		border-color: var(--nh-ambar);
+		box-shadow: 0 0 16px color-mix(in srgb, var(--nh-ambar) 45%, transparent);
+		transform: translateY(-2px);
 	}
 
-	.footer__credito a:hover {
-		color: var(--text-soft);
+	.footer__nh img {
+		display: block;
+		width: 40px;
+		height: 40px;
+	}
+
+	.footer__nh-texto {
+		display: block;
+		font-size: 0.72rem;
+	}
+
+	.footer__nh-marca {
+		display: block;
+		color: var(--nh-teal-claro);
+		font-weight: 700;
+		font-size: 0.95rem;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.footer__nh {
+			transition: none;
+		}
+		.footer__nh:hover {
+			transform: none;
+		}
 	}
 </style>
